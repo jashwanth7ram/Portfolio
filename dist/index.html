@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d0c">
+  <meta name="description" content="Jashwanth Ram’s AI engineering portfolio. Explore AI projects, live demos, source code, and contact details.">
+  <title>Jashwanth Ram — AI Engineer</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <nav class="dock" aria-label="Portfolio navigation">
+    <a href="#home"><i aria-hidden="true">⌂</i> Home</a>
+    <a href="#about"><i aria-hidden="true">◎</i> About</a>
+    <a href="#work"><i aria-hidden="true">▦</i> Projects</a>
+    <a href="#contact"><i aria-hidden="true">✉</i> Contact</a>
+  </nav>
+  <main class="page">
+    <section class="hero" id="home">
+      <div class="blueprint" aria-hidden="true">
+        <div class="blueprint-grid"></div>
+        <div class="blueprint-particles">
+        </div>
+        <div class="blueprint-guides"></div>
+        <div class="blueprint-scan"></div>
+        <div class="blueprint-outline"></div>
+        <div class="blueprint-tracers">
+          <i class="trace-top"></i>
+          <i class="trace-bottom"></i>
+          <i class="trace-field"></i>
+        </div>
+        <div class="blueprint-corners">
+          <i class="top-left"></i><i class="top-right"></i><i class="bottom-left"></i><i class="bottom-right"></i>
+        </div>
+        <div class="blueprint-field"></div>
+        <div class="blueprint-footer"></div>
+      </div>
+      <div class="hero-copy">
+        <p class="role">AI Engineer</p>
+        <h1>Jashwanth Ram</h1>
+        <p class="intro">I build AI workflows that retrieve evidence, trace decisions, and know when to ask for human review.</p>
+        <div class="hero-actions"><a class="action" href="#contact">Contact me</a><a class="action action--outline" href="#work">Explore projects</a>
+          <a class="profile" href="https://www.linkedin.com/in/jashwanth-ram-pedelli-44a26540a/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="profile" href="https://github.com/jashwanth7ram" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+      <video class="portrait" muted playsinline preload="none" poster="assets/portrait-open.jpg" aria-label="Particle portrait of Jashwanth Ram"></video>
+    </section>
+    <section id="about" class="sheet">
+      <h2>About me</h2>
+      <p>I’m Jashwanth, an AI engineer focused on how agents make decisions. I built Folio to help people check answers against the documents they came from.</p>
+      <p>My other projects explore how to run assistants reliably, protect existing code during AI edits, and coordinate interview sessions across services.</p>
+    </section>
+    <section id="work" class="sheet"><h2>Selected projects</h2>
+      <div class="cards">
+        <article>
+          <small>Document search · Evaluation</small>
+          <h3>Folio</h3>
+          <p>Ask questions about PDFs and Word documents, then check the quoted evidence. Folio flags questions the documents can’t support.</p>
+          <p class="stack">FastAPI · LangGraph · pgvector · RAGAS</p>
+          <footer>
+            <a class="action" href="https://13.127.206.146/" target="_blank" rel="noopener noreferrer" aria-label="Open Folio live demo">Live demo</a>
+            <a href="https://github.com/jashwanth7ram/Entrprise-RAG" target="_blank" rel="noopener noreferrer" aria-label="Folio on GitHub">GitHub</a>
+          </footer>
+        </article>
+        <article>
+          <small>AI website builder</small>
+          <h3>GenWeb.ai</h3>
+          <p>Generate, edit, preview, and publish a website from a text prompt. Edits apply only when the target code matches exactly once.</p>
+          <p class="stack">React · Node.js · MongoDB · OpenRouter</p>
+          <footer>
+            <a class="action" href="https://genweb-ai-cfsc.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Open GenWeb.ai live demo">Live demo</a>
+            <a href="https://github.com/jashwanth7ram/AI-Website-Builder" target="_blank" rel="noopener noreferrer" aria-label="GenWeb.ai on GitHub">GitHub</a>
+          </footer>
+        </article>
+        <article>
+          <small>Agent automation</small>
+          <h3>Always-On AI Assistant</h3>
+          <p>Schedule tasks and run 36 commands through an event-driven assistant. High-risk actions pause for owner approval.</p>
+          <p class="stack">Python · LangGraph · PostgreSQL · Docker</p>
+          <footer><a class="action" href="https://github.com/jashwanth7ram/always-on-agent" target="_blank" rel="noopener noreferrer" aria-label="Always-On AI Assistant on GitHub">View on GitHub</a></footer>
+        </article>
+        <article>
+          <small>Multi-agent systems</small>
+          <h3>Multi-Agent Interview Platform</h3>
+          <p>A full-stack interview platform that coordinates authentication, interview logic, and session state across four backend services.</p>
+          <p class="stack">React · Express · Redis · LangGraph</p>
+          <footer><button class="action" data-dialog="interview">Project details</button></footer>
+        </article>
+      </div>
+    </section>
+    <section id="contact" class="sheet">
+      <h2>Contact</h2>
+      <address>
+        <a href="mailto:pedellijashwanth@gmail.com">pedellijashwanth@gmail.com</a>
+        <a href="https://www.linkedin.com/in/jashwanth-ram-pedelli-44a26540a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/jashwanth7ram" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </address>
+      <form class="mail-form" action="mailto:pedellijashwanth@gmail.com" method="post" enctype="text/plain">
+        <label>Your name
+          <input name="sender" autocomplete="name" required maxlength="80" pattern=".*\S.*">
+        </label>
+        <label>Your email
+          <input name="email" type="email" autocomplete="email" required maxlength="254">
+        </label>
+        <label class="message-field">Message
+          <textarea name="message" rows="5" required maxlength="1500"></textarea>
+        </label>
+        <div class="mail-submit">
+          <button class="action" type="submit">Open email draft</button>
+          <small>Review your message and press Send in your email app.</small>
+        </div>
+      </form>
+    </section>
+  </main>
+  <dialog id="interview" aria-labelledby="interview-title">
+    <div class="dialog-content">
+      <button class="close-button" type="button" aria-label="Close project" autofocus>×</button>
+      <p class="kicker">System design</p>
+      <h2 id="interview-title">Multi-Agent Interview Platform</h2>
+      <p>The React interface connects to REST APIs for authentication and interview sessions. The backend uses Node.js, Express, MongoDB, and LangGraph.</p>
+      <p>Redis handles caching and session state. Docker Compose runs the four backend services together.</p>
+    </div>
+  </dialog>
+</body>
+</html>
