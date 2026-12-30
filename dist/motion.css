@@ -1,0 +1,62 @@
+/* The centre of each skill label is also the origin of its connection. */
+.nodes { position:relative; padding-bottom:16px }
+.nodes::before {
+  content:""; position:absolute; bottom:0; left:0; right:0; height:1px;
+  background:#a5fad363; transform-origin:left;
+}
+.nodes span { position:relative; min-width:0 }
+.nodes span::after {
+  content:""; position:absolute; left:50%; top:calc(100% + 15px);
+  transform:translate(-50%,-50%); width:7px; aspect-ratio:1;
+  border-radius:50%; background:var(--mint);
+}
+.map path { stroke:var(--mint); transition:opacity .2s, stroke-width .2s }
+.map .row { position:relative }
+@media (prefers-reduced-motion:no-preference) {
+  html { scroll-behavior:smooth }
+  #work .tile {
+    transform:translate3d(var(--slide-x,0%),var(--slide-y,0px),0);
+  }
+  #work .tile img { transform:translateY(var(--art-y,0%)) }
+  #work .tile:focus-visible { transform:none; z-index:2 }
+  /* Start each sequence only when its own part of the page enters. */
+  .waiting:not(:focus-within), .nodes.waiting + svg { opacity:0 }
+  .entering { --ease:cubic-bezier(.22,.72,.24,1) }
+  header.entering span,
+  h2.entering span {
+    display:block;
+    animation:heading-in .85s var(--ease) backwards;
+  }
+  header.entering span:first-child { animation-delay:.44s }
+  header.entering span:last-child { animation-delay:.61s }
+  @keyframes heading-in {
+    from { opacity:0; transform:translateY(.34em); filter:blur(6px) }
+    to { opacity:1; transform:none; filter:blur(0) }
+  }
+  .skills.entering h2, .skills.entering dl div, .map .row.entering a,
+  .sheet.entering h2, .sheet.entering address {
+    animation:lift-in .78s var(--ease) backwards;
+    animation-delay:calc(var(--index,0) * 100ms);
+  }
+  .map .row.entering a { animation-duration:.98s; animation-delay:calc(var(--index,0) * 135ms) }
+  .sheet.entering address { animation-delay:.12s }
+  @keyframes lift-in {
+    from { opacity:0; transform:translateY(48px) }
+    to { opacity:1; transform:none }
+  }
+  .nodes.entering::before { animation:baseline .95s var(--ease) backwards }
+  @keyframes baseline { from { transform:scaleX(0) } }
+  .nodes.entering span { animation:node-in .44s ease-out calc(.06s + var(--index) * .135s) backwards }
+  @keyframes node-in {
+    from { opacity:0; transform:translateY(8px) }
+  }
+  .nodes.entering + svg path {
+    stroke-dasharray:1 1;
+    animation:connect .88s cubic-bezier(.45,0,.25,1) calc(.2s + var(--index) * .135s) backwards;
+  }
+  @keyframes connect {
+    from { stroke-dashoffset:1 }
+    to { stroke-dashoffset:0 }
+  }
+  .entering:focus-within a { animation:none }
+}

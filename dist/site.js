@@ -1,14 +1,3 @@
-for (const button of document.querySelectorAll('[data-dialog]')) {
-  button.setAttribute('aria-haspopup', 'dialog');
-  button.addEventListener('click', () => document.getElementById(button.dataset.dialog).showModal());
-}
-for (const dialog of document.querySelectorAll('dialog')) {
-  dialog.querySelector('.close-button').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
-  });
-}
-
 const mailForm = document.querySelector('.mail-form');
 const message = mailForm.elements.message;
 message.addEventListener('input', () => message.setCustomValidity(''));
@@ -26,24 +15,41 @@ mailForm.addEventListener('submit', event => {
   window.location.href = mailForm.action + '?subject=' + subject + '&body=' + body;
 });
 
+const graph=document.querySelector('.map svg');
+function connect(){
+ const w=graph.clientWidth,h=graph.clientHeight;
+ graph.replaceChildren();
+ for(const [i,j,lane] of [[0,0,.3],[0,2,.76],[1,0,.56],[1,2,.43],[2,1,.5],[3,2,.64],[4,2,.27]]){
+  const x=w*(i+.5)/5,end=w*(j+.5)/3,y=h*lane;
+  const path=document.createElementNS(graph.namespaceURI,'path');
+  path.setAttribute('d','M'+x+' 0 V'+(y-13)+' Q'+x+' '+y+' '+(x+Math.sign(end-x)*9)+' '+y+' H'+(end-Math.sign(end-x)*9)+' Q'+end+' '+y+' '+end+' '+(y+13)+' V'+h);
+  path.setAttribute('fill','none');path.setAttribute('pathLength','1');
+  path.style.setProperty('--index',i);path.dataset.target=j;graph.append(path);
+ }
+}
+new ResizeObserver(connect).observe(graph);
+document.querySelectorAll('.map a').forEach((a,j)=>{
+ function mark(on){
+  for(const path of graph.children){
+   path.style.opacity=on && Number(path.dataset.target)!==j?'.13':'1';
+   path.style.strokeWidth=on && Number(path.dataset.target)===j?'2.5':'1';
+  }
+ }
+ for(const e of ['mouseenter','focus']) a.addEventListener(e,()=>mark(true));
+ for(const e of ['mouseleave','blur']) a.addEventListener(e,()=>mark(false));
+});
+
 const hero = document.querySelector('.hero');
 const portrait = hero.querySelector('video');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const links = [...document.querySelectorAll('.dock a')];
+window.addEventListener('resize',updatePage);
 function updatePage() {
   if (!motion.matches && portrait.readyState >= 2 && !portrait.seeking) {
     const progress = Math.min(1, Math.max(0, scrollY / hero.offsetHeight));
     const time = progress * (portrait.duration - 0.05);
     if (Math.abs(time - portrait.currentTime) > 0.025) portrait.currentTime = time;
   }
-  const atBottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
-  const current = atBottom ? links.at(-1) : links.findLast(link =>
-    document.querySelector(link.hash).getBoundingClientRect().top <= innerHeight * 0.42
-  ) || links[0];
-  for (const link of links) {
-    if (link === current) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  }
+  document.querySelector('.dock').classList.toggle('opening',hero.getBoundingClientRect().bottom>76);
 }
 function setMotion() {
   if (motion.matches) portrait.removeAttribute('src');

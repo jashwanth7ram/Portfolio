@@ -1,0 +1,218 @@
+.blueprint { display:none; }
+
+/* GenWeb prompt entrance adapted to the portfolio hero */
+@media (prefers-reduced-motion: no-preference) {
+  .hero > .hero-copy { animation: prompt-surface-entry 1.25s ease backwards; }
+  .hero > .portrait { animation: portrait-entry 1.25s ease backwards; }
+  @keyframes portrait-entry { 0%,53% { opacity:0; } }
+  .blueprint { display:block; overflow:clip; }
+  .blueprint > div { margin: 30px 22px; }
+  .blueprint .blueprint-grid { margin:0; }
+  .hero-copy:focus-within { opacity:1 !important; }
+  .hero:focus-within .blueprint { display:none; }
+  .blueprint {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    animation: prompt-blueprint-exit 1.25s linear both;
+  }
+
+  .blueprint-grid {
+    position: absolute;
+    inset: -35px -20px;
+    background-image: radial-gradient(circle, rgb(255 255 255 / 20%) 1px, transparent 1.5px);
+    background-size: 16px 16px;
+    mask-image: radial-gradient(ellipse at center, black 46%, transparent 82%);
+    animation: prompt-part-appear 0.26s ease both;
+  }
+
+  .blueprint-particles {
+    position: absolute;
+    inset: -20px -8px;
+    mask-image: radial-gradient(ellipse, black 48%, transparent 85%);
+  }
+
+  .blueprint-particles i {
+    position: absolute;
+    width: var(--spark-size);
+    height: var(--spark-size);
+    border-radius: 50%;
+    background: rgb(255 255 255 / 75%);
+    box-shadow: 0 0 5px rgb(255 255 255 / 24%);
+    animation: prompt-spark 0.85s ease var(--spark-delay) both;
+  }
+
+  .blueprint-guides,
+  .blueprint-outline,
+  .blueprint-corners {
+    position: absolute;
+    inset: 0;
+  }
+
+  .blueprint-guides::before,
+  .blueprint-guides::after {
+    content: "";
+    position: absolute;
+    border-color: rgb(255 255 255 / 22%);
+    border-style: dotted;
+    border-width: 0;
+  }
+
+  .blueprint-guides::before {
+    inset: 0 -20px;
+    border-block-width: 1px;
+  }
+
+  .blueprint-guides::after {
+    inset: -24px 0;
+    border-inline-width: 1px;
+  }
+
+  .blueprint-guides {
+    animation: prompt-part-appear 0.28s ease 0.12s both;
+  }
+
+  .blueprint-scan {
+    position: absolute;
+    top: -23px;
+    bottom: -23px;
+    width: 1px;
+    background: repeating-linear-gradient(to bottom, #ffffff80 0 2px, transparent 2px 6px);
+    box-shadow: 0 0 9px rgb(255 255 255 / 24%);
+    animation: prompt-scan-across 1.05s ease-in-out 0.04s both;
+  }
+
+  .blueprint-outline {
+    border: 2px dotted rgb(255 255 255 / 40%);
+    border-radius: 27px;
+    animation: prompt-outline-draw 0.38s ease-out 0.17s both;
+  }
+
+  .blueprint-tracers {
+    position: absolute;
+    inset: 0 24px;
+  }
+
+  .blueprint-tracers i {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 80%);
+    box-shadow: 0 0 6px rgb(255 255 255 / 40%);
+    animation: prompt-tracer 0.7s linear 0.24s both;
+  }
+
+  .blueprint-tracers .trace-top { top: -1px; }
+  .blueprint-tracers .trace-bottom {
+    bottom: -1px;
+    animation-delay: 0.37s;
+    animation-direction: reverse;
+  }
+  .blueprint-tracers .trace-field {
+    top: 17px;
+    animation-delay: 0.62s;
+    animation-duration: 0.53s;
+  }
+
+  .blueprint-corners {
+    animation: prompt-part-appear 0.2s ease 0.43s both;
+  }
+
+  .blueprint-corners i {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border: 1px solid rgb(255 255 255 / 57%);
+    background: #151515;
+  }
+
+  .blueprint-corners .top-left { top: -3px; left: -3px; }
+  .blueprint-corners .top-right { top: -3px; right: -3px; }
+  .blueprint-corners .bottom-left { bottom: -3px; left: -3px; }
+  .blueprint-corners .bottom-right { bottom: -3px; right: -3px; }
+
+
+
+  .blueprint-field {
+    position: absolute;
+    inset: 18px 22px 46px;
+    border: 1px dotted rgb(255 255 255 / 42%);
+    border-radius: 5px;
+    animation: prompt-outline-draw 0.34s ease 0.56s both;
+  }
+
+  .blueprint-field::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 0;
+    width: 44%;
+    border-top: 2px dotted rgb(255 255 255 / 35%);
+  }
+
+  .blueprint-footer {
+    position: absolute;
+    height: 20px;
+    bottom: 11px;
+    left: 23px;
+    right: 23px;
+    border-top: 1px dotted rgb(255 255 255 / 24%);
+    animation: prompt-outline-draw 0.26s ease 0.84s both;
+  }
+
+  .blueprint-footer::before,
+  .blueprint-footer::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    bottom: 0;
+    border: 1px dotted rgb(255 255 255 / 39%);
+    border-radius: 4px;
+  }
+
+  .blueprint-footer::before { left: 0; width: 115px; }
+  .blueprint-footer::after { right: 0; width: 63px; }
+
+  @keyframes prompt-surface-entry {
+    0%, 53% { opacity: 0; }
+    76% { opacity: 0.74; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes prompt-blueprint-exit {
+    0% { opacity: 0; }
+    12%, 63% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes prompt-part-appear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes prompt-outline-draw {
+    from { clip-path: inset(0 100% 0 0); opacity: 0; }
+    to { clip-path: inset(0 0 0 0); opacity: 1; }
+  }
+
+  @keyframes prompt-scan-across {
+    0% { left: 0; opacity: 0; }
+    12%, 80% { opacity: 0.72; }
+    100% { left: 100%; opacity: 0; }
+  }
+
+  @keyframes prompt-tracer {
+    0% { left: 0; opacity: 0; }
+    15%, 82% { opacity: 0.82; }
+    100% { left: 100%; opacity: 0; }
+  }
+
+  @keyframes prompt-spark {
+    0%, 100% { opacity: 0; transform: scale(0.6); }
+    35% { opacity: 0.85; transform: scale(1); }
+    65% { opacity: 0.3; }
+  }
+
+}

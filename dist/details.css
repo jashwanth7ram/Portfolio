@@ -1,0 +1,75 @@
+.project-track {
+  --pin: max(76px, 3vw + 58px);
+  --step: clamp(320px, 72svh, 920px);
+  position: relative;
+}
+.project-stage .tabs { top: var(--pin) }
+.project-track.is-pinned::after {
+  display: block;
+  content: "";
+  height: calc(var(--step) * var(--distance));
+}
+.project-stop {
+  position: absolute;
+  top: calc(var(--step) * var(--index));
+  scroll-margin-top: calc(var(--pin) - 85px);
+  height: 1px;
+  width: 1px;
+  pointer-events: none;
+}
+.is-pinned .project-stage {
+  position: sticky;
+  top: var(--pin);
+}
+.is-pinned .tabs { position: static; padding: clamp(12px, 2.3svh, 22px) }
+.is-pinned .project-frame {
+  display: grid;
+  isolation: isolate;
+  overflow: clip;
+  border-radius: 22px;
+  background: var(--panel);
+  margin-top: 10px;
+  box-shadow: 0 0 0 1px var(--line);
+}
+/* Each opaque panel covers the previous one from the bottom upwards. */
+.is-pinned article {
+  grid-area: 1 / 1;
+  min-height: calc(94svh - var(--pin) - 98px);
+  margin: 0;
+  padding: clamp(18px, 4svh, 44px) 4vw;
+  border-radius: 0;
+  box-shadow: none;
+  transform: translate3d(0, 101%, 0);
+  transition: transform 660ms cubic-bezier(.32,.06,.18,1);
+}
+.is-pinned article.is-up { transform: translate3d(0,0,0) }
+.is-pinned article img { max-height: 48svh; object-fit: contain }
+.is-pinned article dl > div { padding: min(1em, 1.8svh) 0 }
+.is-pinned article[inert] { pointer-events:none }
+@media (max-width: 760px) {
+  .project-track { --pin: 62px }
+  .is-pinned .tabs { padding: 8px 0 }
+  .is-pinned article {
+    min-height: calc(96svh - var(--pin) - 70px);
+    padding: 2.5svh 5vw;
+    grid-template-rows: auto 1fr auto;
+    gap: 1.2svh;
+  }
+  .is-pinned article h3 { font-size: clamp(24px, 6.8vw, 32px) }
+  .is-pinned article p { margin-top: 1.1svh; max-width: none }
+  .is-pinned article footer { margin-top: 1.6svh }
+  .is-pinned article footer a { font-size: 14px; padding: 9px 16px }
+  .is-pinned article img { height: clamp(84px, 21svh, 200px) }
+  .is-pinned article dl > div { padding: 1svh 0 }
+}
+@media (max-height: 690px) {
+  .is-pinned article img { max-height: 31svh }
+  .is-pinned article dl > div { padding: .65svh 0 }
+  .is-pinned article { font-size: 15px }
+}
+@media (max-height: 690px) and (max-width: 760px) {
+  .is-pinned article img { height: 15svh }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-pinned article { transition: none }
+}
